@@ -1,0 +1,35 @@
+services:
+  api:
+    build: .
+    image: ppdc-graph:latest
+    container_name: ppdc-graph
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8000}:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # Bind inside the container regardless of any host/port in .env.
+      HOST: 0.0.0.0
+      PORT: 8000
+      # Persist the SQLite db + HE keys under the mounted volume.
+      DATABASE_URL: sqlite+aiosqlite:///data/consortium.db
+      # Override the tokenization secret in real deployments (set in .env).
+      HMAC_SECRET: ${HMAC_SECRET:-change-me-consortium-hmac-secret}
+    volumes:
+      # Named volume keeps consortium state across restarts/rebuilds.
+      - consortium-data:/app/data
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/health').status==200 else 1)"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  consortium-data:

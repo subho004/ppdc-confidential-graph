@@ -1,0 +1,38 @@
+# Virtualenvs & Python caches
+.venv
+__pycache__
+*.pyc
+*.pyo
+.pytest_cache
+.ruff_cache
+.mypy_cache
+
+# VCS & tooling metadata
+.git
+.gitignore
+.github
+.vscode
+.pre-commit-config.yaml
+
+# Secrets & local env (keep the sample)
+.env
+.env.*
+!.env.sample
+
+# Docker files (not needed inside the image)
+Dockerfile
+.dockerignore
+docker-compose.yml
+
+# Tests (not run in the runtime image)
+tests
+
+# Runtime state — regenerated inside the container / mounted volume
+data
+demo/datasets
+!demo/datasets/sample
+
+# Docs & screenshots — not needed at runtime, keep the image small
+assets
+docs
+*.md
